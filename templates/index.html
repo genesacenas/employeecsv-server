@@ -1,0 +1,11 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee App</title>
+<style>body{font-family:sans-serif;background:#0b1d3a;color:#fff;margin:16px}section{background:#12294d;border-radius:14px;padding:16px;margin:14px 0}input,button{font-size:18px;padding:10px;margin:4px;border-radius:8px}button{background:#2f7df6;color:#fff;border:0}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #335}a{color:#ffd76e}</style>
+<h1>Employee App</h1>
+{% for m in get_flashed_messages() %}<p>{{m}}</p>{% endfor %}
+<section><h2>Add employee</h2><form method="post" action="{{url_for('add_employee')}}">
+<input name="emp_id" placeholder="Employee ID"><input name="name" placeholder="Name"><input name="age" placeholder="Age"><input name="salary" placeholder="Salary"><button>Add Employee</button></form></section>
+<section><h2>Employees ({{employees|length}})</h2><table><tr><th>ID</th><th>Name</th><th>Age</th><th>Salary</th></tr>
+{% for e in employees %}<tr><td>{{e.emp_id}}</td><td>{{e.name}}</td><td>{{e.age}}</td><td>{{e.salary}}</td></tr>{% endfor %}</table>
+<p><a href="{{url_for('download')}}">Download CSV</a> · <a href="{{url_for('logout')}}">Logout</a></p></section>
+<p>Developed by Bain Amigo</p>
