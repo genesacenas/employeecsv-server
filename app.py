@@ -78,6 +78,14 @@ def add_employee():
         flash("Employee added successfully")
     return redirect(url_for("index"))
 
+@app.route("/delete/<emp_id>", methods=["POST"])
+@login_required
+def delete_employee(emp_id):
+    rows=read_rows(); kept=[r for r in rows if r.get("emp_id")!=emp_id]
+    if len(kept)<len(rows): write_rows(kept); flash("Employee deleted.")
+    else: flash("Employee not found.")
+    return redirect(url_for("index"))
+
 @app.route("/download")
 @login_required
 def download():
